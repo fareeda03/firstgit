@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="To-do-App.css">
+</head>
+<body>
+    
+    <div class="container">
+    <button id="mode-toggle">🌙</button>
+    <h1>Todo - List📝</h1>
+      <form id="inputForm">
+        <input type="text" id="ourInput" placeholder="Enter item">
+        <button>Add item</button>
+      </form>
+      <h3>List of activities</h3>
+      <ul id="theList"></ul>
+    </div>
+    <script>
+      let inputForm = document.getElementById("inputForm");
+      let ourInput = document.getElementById("ourInput");
+      let theList = document.getElementById("theList");
+
+
+      inputForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        createItem(ourInput.value);
+      });
+
+      function createItem(x) {
+        let element = `<li>${x}<button onclick="removeElement(this)">X</button></li>`;
+        theList.insertAdjacentHTML("beforeend", element);
+        ourInput.value = "";
+        ourInput.focus();
+      }
+       function removeElement(elementToRemove) {
+         elementToRemove.parentElement.remove();
+      }
+      const toggleButton = document.getElementById("mode-toggle");
+
+      const bodyElement = document.body; 
+
+
+    function toggleMode() {
+    
+    bodyElement.classList.toggle('dark-mode');
+
+    if (bodyElement.classList.contains('dark-mode')) {
+        toggleButton.textContent = '☀';
+    } else {
+        toggleButton.textContent = '🌙';
+    }
+}
+toggleButton.addEventListener('click', toggleMode);
+    </script>
+
+</body>
+</html>
+ 
+  
